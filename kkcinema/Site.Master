@@ -1,0 +1,313 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="kkcinema.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %></title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        :root {
+            --gold: #f5c518;
+            --gold-dark: #d4a017;
+            --dark-bg: #0a0a0a;
+            --card-bg: #141414;
+            --card-border: #222;
+            --text-muted-cinema: #aaa;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e5e5e5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ── NAVBAR ── */
+        .ck-navbar {
+            background: #111 !important;
+            border-bottom: 2px solid var(--gold);
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .ck-navbar .navbar-brand {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--gold) !important;
+        }
+        .ck-navbar .navbar-brand span { color: #fff; }
+        .ck-navbar .nav-link {
+            color: #ccc !important;
+            font-weight: 500;
+            padding: 18px 14px !important;
+            transition: color .2s;
+            font-size: .93rem;
+            letter-spacing: .3px;
+        }
+        .ck-navbar .nav-link:hover,
+        .ck-navbar .nav-link.active { color: var(--gold) !important; }
+        .ck-navbar .dropdown-menu {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-top: 2px solid var(--gold);
+            border-radius: 0 0 8px 8px;
+            min-width: 220px;
+        }
+        .ck-navbar .dropdown-item {
+            color: #ccc;
+            font-size: .9rem;
+            padding: 9px 18px;
+            transition: background .2s, color .2s;
+        }
+        .ck-navbar .dropdown-item:hover {
+            background: #2a2a2a;
+            color: var(--gold);
+        }
+        .ck-navbar .dropdown-divider { border-color: #333; }
+        .ck-navbar .dropdown-header { color: #666; font-size: .75rem; }
+        .ck-navbar .btn-login {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold) !important;
+            border-radius: 4px;
+            padding: 6px 18px !important;
+            margin-left: 6px;
+            font-size: .88rem;
+        }
+        .ck-navbar .btn-login:hover { background: var(--gold); color: #111 !important; }
+        .ck-navbar .btn-signup {
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: #111 !important;
+            border-radius: 4px;
+            padding: 6px 18px !important;
+            margin-left: 6px;
+            font-weight: 700;
+            font-size: .88rem;
+        }
+        .ck-navbar .btn-signup:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+
+        /* ── PAGE WRAPPER ── */
+        .ck-page-content {
+            min-height: calc(100vh - 64px - 180px);
+        }
+
+        /* ── FOOTER ── */
+        .ck-footer {
+            background: #0d0d0d;
+            border-top: 2px solid #222;
+            padding: 48px 0 20px;
+            color: #888;
+            font-size: .88rem;
+        }
+        .ck-footer .footer-brand {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .ck-footer .footer-brand span { color: #fff; }
+        .ck-footer h6 { color: #bbb; text-transform: uppercase; font-size: .78rem; letter-spacing: 1px; margin-bottom: 14px; }
+        .ck-footer a { color: #888; text-decoration: none; display: block; margin-bottom: 6px; }
+        .ck-footer a:hover { color: var(--gold); }
+        .ck-footer .footer-copy { border-top: 1px solid #222; padding-top: 16px; margin-top: 32px; text-align: center; font-size: .8rem; }
+
+        /* ── GLOBAL UTILITY ── */
+        .btn-gold {
+            background: var(--gold);
+            color: #111;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+        }
+        .btn-gold:hover { background: var(--gold-dark); color: #111; }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+            border-radius: 4px;
+        }
+        .btn-outline-gold:hover { background: var(--gold); color: #111; }
+        .ck-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            transition: transform .25s, border-color .25s;
+        }
+        .ck-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .badge-gold { background: var(--gold); color: #111; font-weight: 700; }
+        .text-gold { color: var(--gold) !important; }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .section-title span { color: var(--gold); }
+        .section-sub { color: var(--text-muted-cinema); margin-bottom: 32px; }
+        .divider-gold {
+            width: 50px; height: 3px;
+            background: var(--gold);
+            margin: 10px auto 30px;
+            border-radius: 2px;
+        }
+
+        /* ── TABLES / GRIDS ── */
+        .table { color: #e5e5e5 !important; }
+        .table thead { background: #1e1e1e; color: var(--gold); }
+        .table tbody tr { border-color: #222 !important; }
+        .table tbody tr:hover { background: #1a1a1a !important; }
+        .table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-accent-bg: #1a1a1a; color: #e5e5e5 !important; }
+        .table-bordered { border-color: #333 !important; }
+        .table-bordered > :not(caption) > * > * { border-color: #333 !important; }
+        .form-control, .form-select {
+            background: #1a1a1a !important;
+            border: 1px solid #333 !important;
+            color: #e5e5e5 !important;
+            border-radius: 5px;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 0 2px rgba(245,197,24,.15) !important;
+        }
+        .form-control::placeholder { color: #555 !important; }
+        label { color: #bbb !important; font-size: .9rem; }
+
+        /* ── DARK CARD OVERRIDES (applies to all Bootstrap .card usage) ── */
+        .card {
+            background: var(--card-bg) !important;
+            border: 1px solid var(--card-border) !important;
+            color: #e5e5e5;
+        }
+        .card-header {
+            background: #1a1a1a !important;
+            border-bottom: 1px solid #333 !important;
+            color: #fff !important;
+        }
+        .card-header.bg-primary, .card-header.bg-success, .card-header.bg-secondary,
+        .card-header.bg-danger, .card-header.bg-warning, .card-header.bg-info {
+            background: #1a1a1a !important;
+            border-left: 3px solid var(--gold);
+        }
+        .card-footer {
+            background: #1a1a1a !important;
+            border-top: 1px solid #333 !important;
+        }
+        .card-body { background: transparent; }
+        .card h2, .card h3, .card h4, .card h5, .card h6 { color: #e5e5e5 !important; }
+        .card-title { color: #e5e5e5 !important; }
+        .card-text, .card-text.text-muted { color: #999 !important; }
+        .card small { color: #777 !important; }
+        .bg-light { background: #1e1e1e !important; color: #e5e5e5 !important; }
+        /* ── TYPOGRAPHY ── */
+        h1, h2, h3, h4, h5, h6 { color: #e5e5e5; }
+        hr { border-color: #333 !important; opacity: 1; }
+        p { color: #ccc; }
+        .text-muted { color: #888 !important; }
+        .text-danger { color: #ff6b6b !important; }
+        small.form-text { color: #777 !important; }
+        /* ── PAGINATION ── */
+        .pagination .page-link { background: #1a1a1a; border-color: #333; color: #ccc; }
+        .pagination .page-link:hover { background: #2a2a2a; color: var(--gold); }
+        .pagination .page-item.active .page-link { background: var(--gold); border-color: var(--gold); color: #111; }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <!-- ══ NAVBAR ══ -->
+        <nav class="navbar navbar-expand-lg ck-navbar">
+            <div class="container">
+                <a class="navbar-brand" runat="server" href="~/Index.aspx"><i class="bi bi-camera-reels-fill" style="color:var(--gold);margin-right:6px;"></i>Kumari<span>Cinemas</span></a>
+                <button type="button" class="navbar-toggler border-secondary" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    title="Toggle navigation" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Index.aspx">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/ComplexForms/BrowseMovies.aspx">Movies</a></li>
+                        <li class="nav-item"><a class="nav-link" runat="server" href="~/WebForms.aspx">Web Forms</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ══ PAGE CONTENT ══ -->
+        <div class="ck-page-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- ══ FOOTER ══ -->
+        <footer class="ck-footer">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-md-4">
+                        <div class="footer-brand">Kumari<span>Cinemas</span></div>
+                        <p>Nepal's premier cinema experience. State-of-the-art halls, the latest films, and seamless online booking.</p>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <h6>Navigate</h6>
+                        <a runat="server" href="~/Index.aspx">Home</a>
+                        <a runat="server" href="~/ComplexForms/BrowseMovies.aspx">Movies</a>
+                        <a runat="server" href="~/WebForms.aspx">Web Forms</a>
+                    </div>
+                    <div class="col-md-2 col-6">
+                        <h6>Admin</h6>
+                        <a runat="server" href="~/ComplexForms/AdminDashboard.aspx">Dashboard</a>
+                        <a runat="server" href="~/BasicForms/UserDetails.aspx">Users</a>
+                        <a runat="server" href="~/BasicForms/MovieDetails.aspx">Movies</a>
+                        <a runat="server" href="~/BasicForms/ShowtimeDetails.aspx">Showtimes</a>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Contact</h6>
+                        <p>&#128205; Kathmandu, Nepal</p>
+                        <p>&#128222; +977-1-234567</p>
+                        <p>&#128231; info@kumaricinemas.com</p>
+                    </div>
+                </div>
+                <div class="footer-copy">
+                    &copy; <%: DateTime.Now.Year %> Kumari Cinemas. All rights reserved. &nbsp;|&nbsp; CC6012NT Data &amp; Web Development Coursework
+                </div>
+            </div>
+        </footer>
+    </form>
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>
